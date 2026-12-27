@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F7F3EC" />
+    <title>Happy New Year, Ma'am</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+  </head>
+  <body>
+    <main id="app">
+
+      <!-- ============ PAGE 1 — HERO GREETING & VOICE WISH ============ -->
+      <section class="screen active" id="screen-welcome" aria-label="Greeting">
+        <div class="screen-inner">
+          <header class="hero">
+            <p class="eyebrow">A small card for the year ahead</p>
+            <div class="rule" aria-hidden="true">
+              <span class="rule-line"></span><span class="rule-gem"></span><span class="rule-line"></span>
+            </div>
+            <h1 class="display">Happy<br />New Year,<br /><em>Ma'am</em></h1>
+            <p class="lede">
+              May this year arrive gently for you — with slow mornings, easy
+              days, and work that makes you quietly proud. Thank you for being
+              the kind of teacher people remember long after the last bell.
+            </p>
+          </header>
+
+          <div class="card glass" id="voice-card">
+            <p class="card-label">Your wish, in your own words</p>
+            <p class="card-prompt">"Say something pretty that you want to do this year."</p>
+
+            <div class="voice-row">
+              <button class="mic-btn" id="mic-btn" type="button" aria-label="Record your wish">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="3" width="6" height="11" rx="3" />
+                  <path d="M5 11a7 7 0 0 0 14 0" />
+                  <line x1="12" y1="18" x2="12" y2="21" />
+                </svg>
+              </button>
+              <p class="voice-status" id="voice-status">Tap the mic and speak your wish</p>
+            </div>
+
+            <div class="fallback-row">
+              <div class="divider-note"><span>or type it here</span></div>
+              <form id="wish-form" autocomplete="off">
+                <input type="text" id="wish-input" maxlength="240" placeholder="This year, I want to..." aria-label="Type your wish" />
+                <button type="submit" class="btn btn-ink btn-small">Share</button>
+              </form>
+            </div>
+
+            <div class="wish-result hidden" id="wish-result">
+              <p class="wish-quote" id="wish-quote"></p>
+              <p class="wish-reply" id="wish-reply"></p>
+            </div>
+          </div>
+
+          <div class="dino-trigger">
+            <button class="dino-btn" id="dino-btn" type="button" aria-label="A small surprise">
+              <span class="dino-icon" aria-hidden="true">🦖</span>
+            </button>
+            <p class="dino-hint" id="dino-hint">Want to see more surprises? Tap the dinosaur</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PAGE 2 — TRIBUTE & YES/NO GATE ============ -->
+      <section class="screen" id="screen-tribute" aria-label="Tribute">
+        <div class="screen-inner">
+          <p class="eyebrow">Before anything else</p>
+          <h2 class="display display-md">A word about<br /><em>you</em></h2>
+
+          <div class="card paper">
+            <p class="tribute">
+              Some people teach a subject; you teach people how to think. You
+              walk into a room and somehow standards quietly rise — not out of
+              fear, but because you make it feel worth it to do things
+              properly. You're smart in the rare way that makes complexity look
+              effortless, articulate enough that even a red pen feels like
+              encouragement, and insightful enough to spot the good in a
+              student before the student finds it themselves. You inspire
+              without announcing it. The honest truth is that half the courage
+              in this class is just your voice in our heads saying,
+              <em>"You can do better — and you will."</em> So here's to you,
+              Ma'am — this year, may you receive even a fraction of what you
+              give away every single day.
+            </p>
+          </div>
+
+          <div class="gate-block">
+            <p class="gate-question">Did this make you feel proud?</p>
+            <div class="gate-buttons">
+              <button class="btn btn-ink gate-yes" id="btn-yes" type="button">Yes</button>
+              <button class="btn btn-ghost gate-no" id="btn-no" type="button">No</button>
+            </div>
+            <p class="gate-tease" id="gate-tease" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PAGE 3 — PLANNING QUESTIONS ============ -->
+      <section class="screen" id="screen-plans" aria-label="New Year plans">
+        <div class="screen-inner">
+          <p class="eyebrow">Planning the year properly</p>
+          <h2 class="display display-md">Your 2027,<br />in three lines</h2>
+          <p class="lede lede-sm">Pick a chip or write your own — whatever feels right.</p>
+
+          <div class="card glass q-card" data-q="q1">
+            <p class="q-num">01</p>
+            <p class="q-text">One skill or habit you want to enjoy outside class this year?</p>
+            <div class="chips" role="group" aria-label="Options for question one">
+              <button class="chip" type="button">Pottery</button>
+              <button class="chip" type="button">Long walks</button>
+              <button class="chip" type="button">Sketching</button>
+              <button class="chip" type="button">Gardening</button>
+              <button class="chip" type="button">Learning an instrument</button>
+            </div>
+            <input type="text" class="q-input" maxlength="160" placeholder="Or write your own..." aria-label="Your own answer" />
+          </div>
+
+          <div class="card glass q-card" data-q="q2">
+            <p class="q-num">02</p>
+            <p class="q-text">A book, place, or quiet ritual for your 2027 wishlist?</p>
+            <div class="chips" role="group" aria-label="Options for question two">
+              <button class="chip" type="button">A mountain trip</button>
+              <button class="chip" type="button">Twelve books</button>
+              <button class="chip" type="button">Slow Sunday breakfasts</button>
+              <button class="chip" type="button">A quiet seaside week</button>
+            </div>
+            <input type="text" class="q-input" maxlength="160" placeholder="Or write your own..." aria-label="Your own answer" />
+          </div>
+
+          <div class="card glass q-card" data-q="q3">
+            <p class="q-num">03</p>
+            <p class="q-text">One moment from last year you'd happily replay?</p>
+            <div class="chips" role="group" aria-label="Options for question three">
+              <button class="chip" type="button">A class that actually laughed</button>
+              <button class="chip" type="button">That one perfect result</button>
+              <button class="chip" type="button">A festival at home</button>
+              <button class="chip" type="button">A small, quiet win</button>
+            </div>
+            <input type="text" class="q-input" maxlength="160" placeholder="Or write your own..." aria-label="Your own answer" />
+          </div>
+
+          <button class="btn btn-gold btn-wide" id="btn-save-plans" type="button">Save my answers</button>
+
+          <div class="card paper summary-card hidden" id="summary-card">
+            <p class="card-label">Your 2027, so far</p>
+            <div id="summary-list"></div>
+            <button class="btn btn-ink btn-wide" id="btn-to-lifespan" type="button">Continue</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PAGE 4 — LIFESPAN QUESTION ============ -->
+      <section class="screen" id="screen-lifespan" aria-label="Lifespan question">
+        <div class="screen-inner">
+          <p class="eyebrow">One last survey question</p>
+          <h2 class="display display-md">How long do you<br /><em>want to live?</em></h2>
+          <p class="lede lede-sm">Choose wisely. One of these options is load-bearing.</p>
+
+          <div class="options-stack" id="lifespan-options">
+            <button class="option-btn" type="button" data-option="forever">
+              <span class="option-title">I'll never die.</span>
+              <span class="option-sub">Bold. Respectable. Administratively complicated.</span>
+            </button>
+            <button class="option-btn" type="button" data-option="century">
+              <span class="option-title">A neat hundred years.</span>
+              <span class="option-sub">Long enough for everything, short enough to stay exciting.</span>
+            </button>
+            <button class="option-btn" type="button" data-option="crash">
+              <span class="option-title">Right up until I'm in front of your computer writing a project, and suddenly the CPU crashes and everything disappears.</span>
+              <span class="option-sub">A very specific fear. We respect it.</span>
+            </button>
+          </div>
+
+          <button class="btn btn-gold btn-wide hidden" id="btn-to-finale" type="button">Continue</button>
+        </div>
+      </section>
+
+      <!-- ============ PAGE 5 — FINALE ============ -->
+      <section class="screen" id="screen-finale" aria-label="Finale">
+        <div class="screen-inner">
+          <div class="rule" aria-hidden="true">
+            <span class="rule-line"></span><span class="rule-gem"></span><span class="rule-line"></span>
+          </div>
+          <h2 class="display display-md">Happy New Year,<br /><em>Ma'am</em></h2>
+          <p class="lede">
+            However this year unfolds, we hope it's gentle with you — full of
+            good students, good coffee, and questions you actually enjoy
+            answering. You've already made more years better than you'll ever
+            be told about. Here's to yours now.
+          </p>
+          <p class="finale-sign">— with gratitude, always</p>
+
+          <div class="card glass player-card">
+            <p class="card-label">A little song for the road</p>
+            <div class="player" id="player">
+              <button class="play-btn" id="play-btn" type="button" aria-label="Play or pause">
+                <svg id="icon-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                <svg id="icon-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" class="hidden"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+              </button>
+              <div class="player-body">
+                <p class="track-name" id="track-name">new-year-song.mp3</p>
+                <div class="progress-track" id="progress-track" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                  <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <p class="time-row"><span id="time-current">0:00</span><span id="time-total">–:–</span></p>
+              </div>
+              <button class="mute-btn" id="mute-btn" type="button" aria-label="Mute or unmute">
+                <svg id="icon-sound" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18 6a8.5 8.5 0 0 1 0 12"/></svg>
+                <svg id="icon-muted" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="hidden"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><line x1="16" y1="9" x2="21" y2="15"/><line x1="21" y1="9" x2="16" y2="15"/></svg>
+              </button>
+            </div>
+            <p class="player-missing hidden" id="player-missing">The song hasn't been uploaded yet — imagine something soft, warm, and slightly triumphant here.</p>
+          </div>
+
+          <button class="btn btn-ink btn-wide" id="btn-goodbye" type="button">Goodbye</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- BSOD-style overlay (Page 4 gag) -->
+    <div class="bsod hidden" id="bsod" role="alert" aria-live="assertive">
+      <div class="bsod-inner">
+        <p class="bsod-face">:(</p>
+        <p class="bsod-title">A very small crash has occurred</p>
+        <p class="bsod-text">CPU decided your project was too good for this world.<br />Collecting your unsaved brilliance...</p>
+        <p class="bsod-pct" id="bsod-pct">0% complete</p>
+        <p class="bsod-note">Nothing is actually broken. We would never do that to you.</p>
+      </div>
+    </div>
+
+    <!-- Goodbye syntax cascade layer -->
+    <div class="cascade-layer hidden" id="cascade-layer" aria-hidden="true"></div>
+
+    <audio id="song" preload="metadata" src="new-year-song.mp3"></audio>
+
+    <script src="main.js" defer></script>
+  </body>
+</html>
